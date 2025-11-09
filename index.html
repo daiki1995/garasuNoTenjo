@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブレイク・ザ・シーリング</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+
+        <div id="start-screen" class="phase active">
+            <h1>🔨 ガラスの天井ブレイク</h1>
+            <p>あなたの努力で、見えない壁を打ち破れ！</p>
+            <button id="start-button">ゲームスタート</button>
+        </div>
+
+        <div id="phase1" class="phase">
+            <h2>フェイズ1：知性を貯める (<span id="p1-timer">15</span>秒)</h2>
+            <div class="meter-container">
+                <div id="intelligence-meter" class="meter-bar"></div>
+            </div>
+            <p>知性スコア: <span id="intelligence-score">0</span></p>
+            <button id="tap-button">連打！</button>
+        </div>
+
+        <div id="phase2" class="phase">
+            <h2>フェイズ2：人望を掴む (残り<span id="p2-attempt">3</span>回)</h2>
+            <p>前のフェイズの「知性」が高いと、ゲージの動きが速くなります！</p>
+            <div id="trust-gauge-container">
+                <div id="moving-bar"></div>
+                <div id="golden-area"></div>
+            </div>
+            <p>累積人望得点: <span id="trust-current-score">0</span></p>
+            <button id="stop-button">ストップ！</button>
+        </div>
+
+        <div id="phase3" class="phase">
+            <h2>フェイズ3：実績を積む (<span id="p3-timer">30</span>秒)</h2>
+            <div id="p3-container">
+                <div id="p3-game-area">
+                    <div id="player"></div>
+                    <div id="ground"></div>
+                </div>
+                <div id="p3-legend">
+                    <h4>凡例</h4>
+                    <div class="legend-item">
+                        <div class="legend-obstacle"></div>
+                        <span>障害物 (-10点)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-item-icon"></div>
+                        <span>実績 (+5点)</span>
+                    </div>
+                </div>
+            </div>
+            <p>実績ゲージ: <span id="achievement-score">50</span></p>
+            <p>障害物回避でスコア維持、アイテム獲得でスコアアップ！</p>
+            <button id="jump-button">ジャンプ</button>
+        </div>
+
+        <div id="final-result" class="phase">
+            <h2>最終判定：ガラスの天井ブレイク！</h2>
+            <div id="result-visual">
+                </div>
+            <p>総合力: <strong id="total-power-display">0</strong></p>
+            <h3>突き破った枚数: <strong id="broken-ceilings">0</strong>枚</h3>
+            <p id="result-message"></p>
+            <button onClick="window.location.reload();">もう一度挑戦</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
